@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hôtel La Casa del Papa</title>
+    <meta name="description" content="Hôtel La Casa del Papa : chambres standard, de luxe et suite présidentielle. Réservez fac ilement par WhatsApp.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏨</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="hotel.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="logo" href="#accueil">La Casa del Papa</a>
+        <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">☰</button>
+        <nav id="menu">
+            <a href="#accueil">Accueil</a>
+            <a href="#chambres">Chambres</a>
+            <a href="#services">Services</a>
+            <a href="#avis">Avis</a>
+            <a href="#contact">Contact</a>
+            <a href="#reservation" class="nav-cta">Réserver</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="accueil" class="hero">
+            <div class="hero-text">
+                <h1>Votre séjour, au calme près de la lagune</h1>
+                <p>Chambres confortables, accueil chaleureux, tarifs clairs.</p>
+            </div>
+
+            <form id="booking-form" class="booking" novalidate>
+                <h2 id="reservation">Réserver une chambre</h2>
+
+                <div class="field">
+                    <label for="name">Nom complet</label>
+                    <input type="text" id="name" name="name" autocomplete="name" required>
+                </div>
+                <div class="field">
+                    <label for="phone">Téléphone</label>
+                    <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="Ex : 97 00 00 00" required>
+                </div>
+                <div class="field-row">
+                    <div class="field">
+                        <label for="arrival">Arrivée</label>
+                        <input type="date" id="arrival" name="arrival" required>
+                    </div>
+                    <div class="field">
+                        <label for="departure">Départ</label>
+                        <input type="date" id="departure" name="departure" required>
+                    </div>
+                </div>
+                <div class="field-row">
+                    <div class="field">
+                        <label for="room">Chambre</label>
+                        <select id="room" name="room" required>
+                            <option value="25000">Standard – 25 000 FCFA</option>
+                            <option value="35000">De luxe – 35 000 FCFA</option>
+                            <option value="50000">Suite présidentielle – 50 000 FCFA</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="guests">Personnes</label>
+                        <input type="number" id="guests" name="guests" min="1" max="10" value="2" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn">Réserver par WhatsApp</button>
+                <p id="booking-result" class="result" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <section id="chambres" class="section">
+            <h2>Nos chambres</h2>
+            <div class="room-container">
+                <article class="room-card" data-value="25000">
+                    <div class="photo"><img src="images/standard.jpg" alt="Chambre standard avec lit double" loading="lazy"></div>
+                    <div class="room-body">
+                        <h3>Chambre standard</h3>
+                        <p class="desc">Lit double, climatisation, Wi-Fi, salle de bain privée.</p>
+                        <p class="price"><strong>25 000 FCFA</strong> / nuit</p>
+                        <button class="btn btn-outline" type="button">Choisir cette chambre</button>
+                    </div>
+                </article>
+                <article class="room-card featured" data-value="35000">
+                    <div class="photo"><img src="images/deluxe.jpg" alt="Chambre de luxe avec balcon" loading="lazy"></div>
+                    <div class="room-body">
+                        <h3>Chambre de luxe</h3>
+                        <p class="desc">Plus d'espace, balcon, minibar, télévision écran plat.</p>
+                        <p class="price"><strong>35 000 FCFA</strong> / nuit</p>
+                        <button class="btn btn-outline" type="button">Choisir cette chambre</button>
+                    </div>
+                </article>
+                <article class="room-card" data-value="50000">
+                    <div class="photo"><img src="images/suite.jpeg" alt="Suite présidentielle avec salon et terrasse" loading="lazy"></div>
+                    <div class="room-body">
+                        <h3>Suite présidentielle</h3>
+                        <p class="desc">Salon séparé, grande terrasse, service en chambre.</p>
+                        <p class="price"><strong>50 000 FCFA</strong> / nuit</p>
+                        <button class="btn btn-outline" type="button">Choisir cette chambre</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- À ADAPTER : gardez seulement ce que l'hôtel offre réellement -->
+        <section id="services" class="section section-alt">
+            <h2>Services inclus</h2>
+            <ul class="features">
+                <li><span aria-hidden="true">📶</span> Wi-Fi gratuit</li>
+                <li><span aria-hidden="true">❄️</span> Climatisation</li>
+                <li><span aria-hidden="true">🚗</span> Parking sécurisé</li>
+                <li><span aria-hidden="true">🍽️</span> Restaurant</li>
+                <li><span aria-hidden="true">🛎️</span> Réception ouverte 24h/24</li>
+                <li><span aria-hidden="true">🔒</span> Sécurité jour et nuit</li>
+            </ul>
+        </section>
+
+        <section id="avis" class="section section-alt">
+            <h2>Ce que disent nos clients</h2>
+            <div class="reviews">
+                <blockquote>
+                    <p>Séjour très agréable, chambre propre et personnel accueillant.</p>
+                    <footer>Orphée DEGUENON.</footer>
+                </blockquote>
+                <blockquote>
+                    <p>Bon rapport qualité-prix, je reviendrai lors de mon prochain passage.</p>
+                    <footer>Michel CODJOVI.</footer>
+                </blockquote>
+                <blockquote>
+                    <p>Calme et bien situé, la réservation par WhatsApp était très simple.</p>
+                    <footer>Aurélie BANKOLE.</footer>
+                </blockquote>
+            </div>
+        </section>
+
+        <section id="contact" class="section">
+            <h2>Nous trouver</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <p><strong>Adresse</strong><br>Ouidah, Atlantique</p>
+                    <p><strong>Téléphone</strong><br><a href="tel:+22995943300">+229 95 94 33 00</a></p>
+                    <p><strong>Réception</strong><br>Ouverte tous les jours, 24h/24</p>
+                    <a class="btn" data-whatsapp href="#" target="_blank" rel="noopener">Écrire sur WhatsApp</a>
+                </div>
+                <!-- Remplacez q=Benin par l'adresse de l'hôtel -->
+                <iframe class="map" title="Carte de localisation de l'hôtel"
+                        src="https://www.google.com/maps?q=Hotel+La+Casa+del+Papa+Atlantique&output=embed"
+                        loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </section>
+    </main>
+
+    <a class="wa-float" data-whatsapp href="#" target="_blank" rel="noopener" aria-label="Contacter l'hôtel sur WhatsApp">💬 WhatsApp</a>
+
+    <footer class="site-footer">© <span id="year"></span> Hôtel La Casa del Papa</footer>
+    <script src="hotel.js"></script>
+</body>
+</html>
